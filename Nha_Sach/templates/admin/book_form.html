@@ -1,0 +1,63 @@
+{% extends "admin/layout.html" %}
+{% block title %}{{ 'Sửa sách' if book else 'Thêm sách' }}{% endblock %}
+
+{% block admin_content %}
+<h3 class="fw-bold mb-3">{{ 'Sửa sách: ' + book.title if book else 'Thêm sách mới' }}</h3>
+
+<div class="card border-0 shadow-sm p-4" style="max-width: 720px;">
+  <form method="post" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+      {{ form.title.label(class="form-label fw-semibold") }}
+      {{ form.title(class="form-control") }}
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        {{ form.author.label(class="form-label fw-semibold") }}
+        {{ form.author(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.category_id.label(class="form-label fw-semibold") }}
+        {{ form.category_id(class="form-select") }}
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        {{ form.publisher.label(class="form-label fw-semibold") }}
+        {{ form.publisher(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.publish_year.label(class="form-label fw-semibold") }}
+        {{ form.publish_year(class="form-control") }}
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        {{ form.price.label(class="form-label fw-semibold") }}
+        {{ form.price(class="form-control") }}
+      </div>
+      <div class="col-md-6">
+        {{ form.stock.label(class="form-label fw-semibold") }}
+        {{ form.stock(class="form-control") }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      {{ form.description.label(class="form-label fw-semibold") }}
+      {{ form.description(class="form-control", rows="3") }}
+    </div>
+
+    <div class="mb-4">
+      {{ form.image_file.label(class="form-label fw-semibold") }}
+      {{ form.image_file(class="form-control") }}
+    </div>
+
+    <a href="{{ url_for('admin_books') }}" class="btn btn-outline-secondary me-2">Huỷ</a>
+    {{ form.submit(class="btn btn-primary px-4") }}
+  </form>
+</div>
+{% endblock %}

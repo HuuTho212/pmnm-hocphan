@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Đặt hàng{% endblock %}
+
+{% block content %}
+<h3 class="fw-bold mb-4">Thông tin khách hàng</h3>
+
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="card border-0 shadow-sm p-4">
+      <form method="post">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+          {{ form.customer_name.label(class="form-label fw-semibold") }}
+          {{ form.customer_name(class="form-control") }}
+          {% for e in form.customer_name.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            {{ form.customer_phone.label(class="form-label fw-semibold") }}
+            {{ form.customer_phone(class="form-control", placeholder="09xxxxxxxx") }}
+            {% for e in form.customer_phone.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            {{ form.customer_email.label(class="form-label fw-semibold") }}
+            {{ form.customer_email(class="form-control") }}
+            {% for e in form.customer_email.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          {{ form.shipping_address.label(class="form-label fw-semibold") }}
+          {{ form.shipping_address(class="form-control", rows="2") }}
+          {% for e in form.shipping_address.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ form.notes.label(class="form-label fw-semibold") }}
+          {{ form.notes(class="form-control", rows="2") }}
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold d-block">{{ form.payment_method.label.text }}</label>
+          {% for sub in form.payment_method %}
+            <div class="form-check">
+              {{ sub(class="form-check-input") }}
+              {{ sub.label(class="form-check-label") }}
+            </div>
+          {% endfor %}
+        </div>
+
+        <a href="{{ url_for('view_cart') }}" class="btn btn-outline-secondary me-2">← Giỏ hàng</a>
+        {{ form.submit(class="btn btn-primary px-4") }}
+      </form>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card border-0 shadow-sm p-4">
+      <h5 class="fw-bold mb-3">Tóm tắt đơn hàng</h5>
+      <div class="d-flex justify-content-between mb-2">
+        <span>Tạm tính</span>
+        <span>{{ "{:,.0f}".format(tam_tinh).replace(",", ".") }} đ</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span>Phí giao hàng</span>
+        <span>{{ "{:,.0f}".format(tong - tam_tinh).replace(",", ".") ~ " đ" if tong > tam_tinh else "Miễn phí" }}</span>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between">
+        <strong>Tổng thanh toán</strong>
+        <strong class="text-danger fs-4">{{ "{:,.0f}".format(tong).replace(",", ".") }} đ</strong>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

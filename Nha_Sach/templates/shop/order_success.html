@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Đặt hàng thành công{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm p-4 mx-auto" style="max-width: 700px;">
+  <div class="text-center mb-4">
+    <span class="badge bg-success fs-6 mb-2">Đặt hàng thành công</span>
+    <h4 class="fw-bold">Mã đơn hàng #{{ order.id }}</h4>
+    <small class="text-secondary">Ngày đặt: {{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</small>
+  </div>
+
+  <div class="bg-light rounded p-3 mb-3">
+    <p class="mb-1">Người nhận: <strong>{{ order.customer_name }}</strong> · {{ order.customer_phone }}</p>
+    <p class="mb-1">Địa chỉ: {{ order.shipping_address }}</p>
+    <p class="mb-0">Thanh toán: {{ order.payment_method }}</p>
+  </div>
+
+  <table class="table align-middle">
+    <thead class="table-light">
+      <tr><th>Sách</th><th>Đơn giá</th><th>SL</th><th class="text-end">Thành tiền</th></tr>
+    </thead>
+    <tbody>
+      {% for item in order.items %}
+        <tr>
+          <td>{{ item.book.title }}</td>
+          <td>{{ "{:,.0f}".format(item.unit_price).replace(",", ".") }} đ</td>
+          <td>{{ item.quantity }}</td>
+          <td class="text-end">{{ "{:,.0f}".format(item.quantity * item.unit_price).replace(",", ".") }} đ</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3" class="text-end">Phí giao hàng</td>
+        <td class="text-end">{{ "{:,.0f}".format(order.shipping_fee).replace(",", ".") ~ " đ" if order.shipping_fee > 0 else "Miễn phí" }}</td>
+      </tr>
+      <tr>
+        <td colspan="3" class="text-end fw-bold">Tổng cộng</td>
+        <td class="text-end fw-bold text-danger fs-5">{{ "{:,.0f}".format(order.total_amount).replace(",", ".") }} đ</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="text-center mt-3">
+    <a href="{{ url_for('shop') }}" class="btn btn-primary px-4">Tiếp tục mua sách</a>
+  </div>
+</div>
+{% endblock %}

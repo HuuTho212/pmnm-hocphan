@@ -1,0 +1,73 @@
+body {
+  background-color: #f4f6fa;
+}
+
+/* Thanh menu trang bán hàng (xanh navy như slide) */
+.navbar-shop {
+  background-color: #0b3a75;
+}
+
+/* Badge cam hiện tổng số sách trong giỏ */
+.badge-cart {
+  background-color: #ea580c;
+  color: #fff;
+}
+
+/* Giá tiền màu cam */
+.text-price {
+  color: #ea580c;
+}
+
+/* Ô ảnh bìa: ảnh thật hoặc khung xám nếu sách chưa có ảnh */
+.cover-box {
+  background-color: #e5e9f0;
+  border-radius: .5rem;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #94a3b8;
+}
+.cover-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Khung ảnh bìa trang chi tiết sách */
+.cover-detail {
+  background-color: #e5e9f0;
+  border-radius: .5rem;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #94a3b8;
+}
+.cover-detail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sidebar trang quản trị */
+.admin-sidebar {
+  width: 230px;
+  min-height: 100vh;
+  background-color: #162133;
+  color: #cbd5e1;
+}
+.admin-sidebar .nav-link {
+  color: #cbd5e1;
+  border-radius: .45rem;
+  padding: .55rem .85rem;
+  margin-bottom: .25rem;
+}
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+  background-color: #25344d;
+  color: #fff;
+  font-weight: 600;
+}
